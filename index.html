@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores para Sam</title>
+  <style>
+    body {
+      margin: 0;
+      background: #777; /* gris */
+      overflow: hidden;
+      font-family: 'Arial Rounded MT Bold', sans-serif;
+    }
+
+    .sunflower {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .center {
+      position: absolute;
+      top: 35px;
+      left: 35px;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #5a3a1a, #2e1a0b);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .petal {
+      position: absolute;
+      width: 30px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #ffd600, #f6a800);
+      border-radius: 15px 15px 0 0;
+      transform-origin: bottom center;
+    }
+
+    /* crear 12 pétalos alrededor */
+    .sunflower .petal:nth-child(1) { transform: rotate(0deg) translateY(-40px); }
+    .sunflower .petal:nth-child(2) { transform: rotate(30deg) translateY(-40px); }
+    .sunflower .petal:nth-child(3) { transform: rotate(60deg) translateY(-40px); }
+    .sunflower .petal:nth-child(4) { transform: rotate(90deg) translateY(-40px); }
+    .sunflower .petal:nth-child(5) { transform: rotate(120deg) translateY(-40px); }
+    .sunflower .petal:nth-child(6) { transform: rotate(150deg) translateY(-40px); }
+    .sunflower .petal:nth-child(7) { transform: rotate(180deg) translateY(-40px); }
+    .sunflower .petal:nth-child(8) { transform: rotate(210deg) translateY(-40px); }
+    .sunflower .petal:nth-child(9) { transform: rotate(240deg) translateY(-40px); }
+    .sunflower .petal:nth-child(10) { transform: rotate(270deg) translateY(-40px); }
+    .sunflower .petal:nth-child(11) { transform: rotate(300deg) translateY(-40px); }
+    .sunflower .petal:nth-child(12) { transform: rotate(330deg) translateY(-40px); }
+
+    /* Movimiento flotante */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* mensaje */
+    #message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.2em;
+      text-align: center;
+      color: white;
+      opacity: 0;
+      animation: showMessage 2s ease forwards;
+      animation-delay: 8s;
+      z-index: 10;
+      text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
+    }
+
+    @keyframes showMessage {
+      to { opacity: 1; }
+    }
+
+    /* fuegos artificiales */
+    .spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: translate(0,0) scale(1); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="container"></div>
+<div id="message">🌻 Sam, mi niño bonito, feliz día.<br>
+Te quiero como no tienes idea,<br>
+eres mi luz, mi motivo, mi calma.<br>
+Nunca dejes de sonreír. 💛</div>
+
+<script>
+  const container = document.getElementById("container");
+  const numFlowers = 30;
+
+  function createSunflower(x, y) {
+    const flower = document.createElement("div");
+    flower.className = "sunflower";
+    flower.style.left = x + "px";
+    flower.style.top = y + "px";
+
+    // pétalos
+    for (let i = 0; i < 12; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      flower.appendChild(petal);
+    }
+
+    // centro
+    const center = document.createElement("div");
+    center.className = "center";
+    flower.appendChild(center);
+
+    container.appendChild(flower);
+    return flower;
+  }
+
+  // llenar pantalla con girasoles
+  const flowers = [];
+  for (let i = 0; i < numFlowers; i++) {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    flowers.push(createSunflower(x, y));
+  }
+
+  // después de unos segundos, formar ramo
+  setTimeout(() => {
+    flowers.forEach((flower, i) => {
+      flower.style.transition = "all 3s ease";
+      flower.style.left = (window.innerWidth/2 - 200 + Math.random()*400) + "px";
+      flower.style.top = (window.innerHeight/2 - 200 + Math.random()*400) + "px";
+    });
+  }, 5000);
+
+  // lanzar fuegos artificiales cuando aparezca mensaje
+  setTimeout(() => {
+    for (let i = 0; i < 30; i++) {
+      const spark = document.createElement("div");
+      spark.className = "spark";
+      spark.style.left = window.innerWidth/2 + "px";
+      spark.style.top = window.innerHeight/2 + "px";
+      spark.style.setProperty("--x", (Math.random()*400-200) + "px");
+      spark.style.setProperty("--y", (Math.random()*400-200) + "px");
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 1000);
+    }
+  }, 9000);
+</script>
+
+</body>
+</html>
